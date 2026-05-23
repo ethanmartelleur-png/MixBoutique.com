@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MixBoutique.com</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#F5A623;--gold-dark:#D4891A;--gold-light:#FEF3DC;
+  --dark:#0F0F0F;--white:#FFFFFF;--surface:#F9F7F4;--surface2:#F1EDE6;
+  --border:#E8E2D9;--text2:#A09A91;--text3:#6B6460;
+  --green:#22C55E;--red:#EF4444;--blue:#3B82F6;
+  --success-bg:#DCFCE7;--success-text:#15803D;
+  --danger-bg:#FEE2E2;--danger-text:#B91C1C;
+  --admin:#7C3AED;--admin-bg:#EDE9FE;--admin-text:#4C1D95;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--dark);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--dark);padding:0 1.2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--white);cursor:pointer}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1px}
+.nb{background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 11px;cursor:pointer;border-radius:7px;transition:all .2s;display:flex;align-items:center;gap:4px}
+.nb:hover{color:var(--white);background:rgba(255,255,255,.07)}
+.nb.active{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:7px}
+.cart-btn{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--white);width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--dark);width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sell-btn{background:var(--gold);color:var(--dark);border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 13px;border-radius:8px;cursor:pointer}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 56px)}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:var(--dark);padding:2.5rem 1.5rem 2rem;text-align:center}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:8px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--text2);font-size:14px;margin-bottom:1.5rem}
+.search-bar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:11px 16px;display:flex;align-items:center;gap:9px;max-width:480px;margin:0 auto}
+.search-bar input{background:none;border:none;outline:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;flex:1}
+.search-bar input::placeholder{color:var(--text3)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:1.1rem 0 0}
+.cat-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text2);border-radius:100px;padding:5px 12px;font-size:11px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
+.cat-pill:hover,.cat-pill.active{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:600}
+
+/* REGION BAR */
+.region-bar{background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.06);padding:.6rem 1.5rem;display:flex;align-items:center;gap:10px}
+.region-bar label{font-size:11px;color:var(--text3)}
+.region-select{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--white);border-radius:7px;padding:4px 10px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;outline:none}
+.region-select option{background:#1a1a1a;color:var(--white)}
+
+/* GRID */
+.section{padding:1.3rem 1.5rem}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px}
+.item-card{background:var(--white);border:1px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.item-card:hover{transform:translateY(-2px)}
+.item-img{width:100%;height:150px;object-fit:cover;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:40px}
+.item-img img{width:100%;height:150px;object-fit:cover}
+.item-body{padding:11px}
+.item-seller{font-size:10px;color:var(--text2);margin-bottom:3px}
+.item-name{font-weight:600;font-size:13px;margin-bottom:4px;line-height:1.3}
+.item-price-wrap{display:flex;align-items:baseline;gap:7px}
+.item-price{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--gold-dark)}
+.item-price-old{font-size:11px;color:var(--text3);text-decoration:line-through}
+.item-sale-badge{background:var(--red);color:var(--white);font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px}
+.item-region{font-size:10px;color:var(--text3);margin-top:2px}
+.item-actions{display:flex;gap:6px;margin-top:9px}
+.btn-add{flex:1;background:var(--dark);color:var(--white);border:none;border-radius:8px;padding:7px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer}
+.btn-add:hover{background:#222}
+.btn-msg{background:var(--surface);border:1px solid var(--border);color:var(--text2);width:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
+.btn-msg:hover{border-color:var(--blue);color:var(--blue)}
+.badge-new{position:absolute;top:7px;left:7px;background:var(--gold);color:var(--dark);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+.badge-sale{position:absolute;top:7px;right:7px;background:var(--red);color:var(--white);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+
+/* FORMS */
+.form-container{padding:1.8rem;max-width:580px;margin:0 auto}
+.form-container h2{font-family:'Syne',sans-serif;font-weight:700;font-size:21px;margin-bottom:4px}
+.sub{color:var(--text2);font-size:12px;margin-bottom:1.3rem}
+.fg{margin-bottom:1rem}
+.fl{font-size:11px;font-weight:700;color:var(--dark);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.5px}
+.fi,.fs,.ft{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border .2s}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--gold)}
+.ft{resize:vertical;min-height:75px}
+.photo-drop{border:2px dashed var(--border);border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface)}
+.photo-drop:hover{border-color:var(--gold);background:var(--gold-light)}
+.photo-previews{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.photo-thumb{width:60px;height:60px;border-radius:6px;object-fit:cover;border:1px solid var(--border)}
+.btn-sub{background:var(--gold);color:var(--dark);border:none;border-radius:10px;padding:12px 22px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all .2s;margin-top:5px}
+.btn-sub:hover{background:var(--gold-dark)}
+input[type=file]{display:none}
+select{appearance:none}
+
+/* CART */
+.cart-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;gap:12px;margin-bottom:10px;align-items:center}
+.ci-img{width:56px;height:56px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ci-img img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.ci-info{flex:1}
+.ci-name{font-weight:600;font-size:13px;margin-bottom:2px}
+.ci-seller{font-size:10px;color:var(--text2)}
+.ci-price{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--gold-dark)}
+.ci-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;padding:3px;border-radius:5px}
+.ci-remove:hover{color:var(--red)}
+.cart-summary{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:13px}
+.sr{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.sr:last-child{border:none;font-weight:700;font-size:16px;font-family:'Syne',sans-serif;padding-top:10px}
+.btn-checkout{background:var(--dark);color:var(--white);border:none;border-radius:10px;padding:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+.btn-checkout:hover{background:#222}
+
+/* PAYMENT */
+.pay-wrap{padding:1.5rem;max-width:440px;margin:0 auto}
+.pay-card-vis{background:linear-gradient(135deg,#1a1a1a,#2d2d2d);border-radius:12px;padding:16px;color:white;margin-bottom:1.2rem;height:105px;display:flex;flex-direction:column;justify-content:space-between}
+.pay-chip{width:26px;height:18px;background:var(--gold);border-radius:3px}
+.pay-num{font-family:'Syne',sans-serif;font-size:15px;letter-spacing:2px}
+.pay-bottom{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.7)}
+.tab-row{display:flex;gap:4px;background:var(--surface);border-radius:8px;padding:3px;margin-bottom:1.2rem}
+.tab{flex:1;padding:6px;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;cursor:pointer;background:none;color:var(--text2);transition:all .2s}
+.tab.active{background:var(--white);color:var(--dark);font-weight:600}
+.tirelire-tab{background:var(--gold-light);border:1px solid rgba(245,166,35,.4);border-radius:10px;padding:14px;margin-top:12px}
+.tirelire-tab h4{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.tirelire-tab .solde{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold-dark);margin-bottom:10px}
+.tirelire-code-input{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2px;text-align:center;border:2px solid var(--border);background:var(--white);border-radius:9px;padding:12px;width:100%;outline:none;transition:border .2s}
+.tirelire-code-input:focus{border-color:var(--gold)}
+.email-box{background:var(--gold-light);border:1px solid rgba(245,166,35,.3);border-radius:8px;padding:10px;display:flex;align-items:flex-start;gap:8px;margin-bottom:1rem;font-size:11px;color:var(--gold-dark)}
+.modal-btns{display:flex;gap:8px;margin-top:10px}
+.btn-cancel{flex:1;background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:12px;cursor:pointer}
+.btn-pay{flex:2;background:var(--gold);color:var(--dark);border:none;border-radius:8px;padding:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.btn-pay:hover{background:var(--gold-dark)}
+
+/* CRYPTO */
+.crypto-hero{background:var(--dark);padding:1.8rem 1.5rem}
+.crypto-hero h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--white);margin-bottom:4px}
+.crypto-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.1rem}
+.cstat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:11px}
+.cstat-lbl{font-size:10px;color:var(--text3);margin-bottom:3px}
+.cstat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--white)}
+.cstat-val.g{color:var(--green)}
+.crypto-body{display:grid;grid-template-columns:1fr 320px;min-height:calc(100vh - 200px)}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .logo{font-size:15px}
+  .mobile-nav{display:flex!important}
+  .crypto-body{grid-template-columns:1fr}
+  .trade-panel{position:static;height:auto;border-left:none;border-top:1px solid var(--border)}
+  .msg-layout{grid-template-columns:1fr}
+  .msg-sidebar{display:none}
+  .msg-sidebar.mobile-show{display:block;position:fixed;inset:56px 0 0 0;z-index:150;overflow-y:auto}
+  .msg-main{height:calc(100vh - 56px - 60px)}
+  .piggy-stats{grid-template-columns:repeat(2,1fr)}
+  .crypto-stats{grid-template-columns:repeat(3,1fr)}
+  .items-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .row2{grid-template-columns:1fr}
+  .don-presets{grid-template-columns:repeat(4,1fr)}
+  .admin-top .admin-title{display:none}
+  .stat-mini{padding:10px}
+  .stat-mini-val{font-size:17px}
+  #page-admin .piggy-stats{grid-template-columns:repeat(2,1fr)}
+  .form-container{padding:1rem}
+  .pay-wrap{padding:1rem}
+  .don-page{padding:1rem}
+  .section{padding:1rem}
+  .hero{padding:1.8rem 1rem 1.5rem}
+  .admin-top{padding:.7rem 1rem}
+  .market-list{padding:.8rem}
+  .mhdr{display:none}
+  .coin-row{grid-template-columns:2fr 1fr 1fr;font-size:11px}
+  .coin-vol{display:none}
+}
+.market-list{padding:1.2rem}
+.market-search{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:7px;margin-bottom:.9rem}
+.market-search input{background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:12px;flex:1}
+.mhdr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:7px;padding:6px 10px;font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px}
+.coin-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:7px;padding:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:all .2s;align-items:center}
+.coin-row:hover,.coin-row.selected{border-color:var(--gold);background:var(--gold-light)}
+.coin-info{display:flex;align-items:center;gap:8px}
+.coin-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
+.coin-name{font-weight:600;font-size:12px}
+.coin-sym{font-size:9px;color:var(--text2)}
+.coin-price{font-family:'Syne',sans-serif;font-weight:600;font-size:12px}
+.chg{font-size:10px;font-weight:600;padding:2px 5px;border-radius:4px}
+.chg.pos{background:var(--success-bg);color:var(--success-text)}
+.chg.neg{background:var(--danger-bg);color:var(--danger-text)}
+.coin-vol{font-size:10px;color:var(--text2)}
+.trade-panel{background:var(--white);border-left:1px solid var(--border);padding:1.2rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.trade-tabs{display:flex;gap:4px;margin:9px 0}
+.ttab{flex:1;padding:7px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;background:none;transition:all .2s}
+.ttab.buy.active{background:var(--success-bg);border-color:var(--green);color:var(--success-text)}
+.ttab.sell-t.active{background:var(--danger-bg);border-color:var(--red);color:var(--danger-text)}
+.ttab.trade-c.active{background:#EFF6FF;border-color:var(--blue);color:var(--blue)}
+.rpill{flex:1;padding:3px;border:1px solid var(--border);border-radius:5px;font-size:9px;font-weight:600;cursor:pointer;background:none;transition:all .2s;text-align:center}
+.rpill:hover,.rpill.active{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.btn-exec{width:100%;padding:11px;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:5px}
+.btn-exec.buy-e{background:var(--green);color:var(--white)}
+.btn-exec.sell-e{background:var(--red);color:var(--white)}
+.ti-row{display:flex;justify-content:space-between;font-size:10px;padding:4px 0;border-bottom:1px solid var(--border);color:var(--text2)}
+.ti-row:last-child{border:none}
+.port-mini{background:var(--surface);border-radius:10px;padding:12px;margin-top:.9rem}
+.port-mini h4{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.port-row{display:flex;justify-content:space-between;padding:4px 0;font-size:11px}
+
+/* AUTH */
+.auth-wrap{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.auth-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.8rem;width:100%;max-width:380px}
+.auth-card h2{font-family:'Syne',sans-serif;font-weight:700;font-size:21px;margin-bottom:3px}
+.auth-sw{font-size:12px;color:var(--text2);text-align:center;margin-top:.9rem}
+.auth-sw span{color:var(--gold-dark);cursor:pointer;font-weight:600}
+.otp-info{background:var(--gold-light);border:1px solid rgba(245,166,35,.3);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--gold-dark);margin-bottom:1rem;display:flex;align-items:flex-start;gap:7px}
+.code-in{font-family:'Syne',sans-serif;font-size:20px;letter-spacing:7px;text-align:center;border:2px solid var(--border);background:var(--surface);border-radius:11px;padding:14px;width:100%;outline:none;transition:border .2s}
+.code-in:focus{border-color:var(--admin)}
+.user-menu{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:5px 11px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.admin-btn-nav{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:5px 11px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:4px}
+
+/* ADMIN */
+.admin-top{background:var(--dark);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+.piggy-card{background:linear-gradient(135deg,#0F0C29,#1a1a3e);border-radius:15px;padding:1.4rem;color:white;position:relative;overflow:hidden;margin-bottom:1.2rem}
+.piggy-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(245,166,35,.12);border-radius:50%}
+.piggy-total{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--gold)}
+.piggy-label{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:5px}
+.piggy-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1rem}
+.pstat{background:rgba(255,255,255,.05);border-radius:9px;padding:11px}
+.pstat-lbl{font-size:10px;color:rgba(255,255,255,.45);margin-bottom:3px}
+.pstat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:white}
+.pstat-val.g{color:var(--gold)}
+.admin-tabs{display:flex;gap:4px;background:var(--surface);border-radius:9px;padding:3px;margin-bottom:1.2rem}
+.atab{flex:1;padding:8px;border:none;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;background:none;color:var(--text2);transition:all .2s}
+.atab.active{background:var(--white);color:var(--dark);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.log-row{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:11px}
+.log-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.log-icon.sale{background:#DCFCE7;color:#15803D}
+.log-icon.buy{background:#DBEAFE;color:#1D4ED8}
+.log-icon.crypto{background:#EDE9FE;color:#6D28D9}
+.log-icon.reg{background:#FEF3C7;color:#92400E}
+.log-icon.add{background:#FCE7F3;color:#9D174D}
+.log-icon.don{background:#FEE2E2;color:#B91C1C}
+.log-icon.sale_com{background:#DCFCE7;color:#15803D}
+.log-info{flex:1}
+.log-title{font-size:12px;font-weight:600;margin-bottom:1px}
+.log-time{font-size:10px;color:var(--text2)}
+.log-amount{font-family:'Syne',sans-serif;font-weight:700;font-size:13px}
+.log-amount.pos{color:var(--success-text)}
+.log-amount.neg{color:var(--danger-text)}
+.log-amount.neutral{color:var(--text2)}
+.product-mgmt-row{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.pmr-img{width:50px;height:50px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden}
+.pmr-img img{width:50px;height:50px;object-fit:cover}
+.pmr-info{flex:1}
+.pmr-name{font-weight:600;font-size:13px;margin-bottom:2px}
+.pmr-price{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gold-dark)}
+.pmr-actions{display:flex;align-items:center;gap:8px}
+.sale-toggle{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.sale-pct-input{width:55px;border:1px solid var(--border);border-radius:6px;padding:4px 7px;font-family:'DM Sans',sans-serif;font-size:12px;outline:none}
+.sale-pct-input:focus{border-color:var(--gold)}
+.apply-sale-btn{background:var(--red);color:white;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.remove-sale-btn{background:var(--surface2);color:var(--dark);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
+
+/* MESSAGES */
+.msg-layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 56px)}
+.msg-sidebar{background:var(--white);border-right:1px solid var(--border);padding:1rem}
+.msg-sidebar h3{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:.9rem}
+.conv-item{padding:10px;border-radius:9px;cursor:pointer;transition:all .2s;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.conv-item:hover{background:var(--surface)}
+.conv-item.active{background:var(--gold-light)}
+.conv-avatar{width:38px;height:38px;border-radius:50%;background:var(--dark);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.conv-name{font-weight:600;font-size:12px}
+.conv-last{font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.conv-unread{background:var(--gold);color:var(--dark);width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-left:auto;flex-shrink:0}
+.msg-main{display:flex;flex-direction:column;height:calc(100vh - 56px)}
+.msg-header{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--white)}
+.msg-header h4{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.msg-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:9px}
+.msg-bubble{max-width:70%;padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.4}
+.msg-bubble.me{background:var(--dark);color:white;align-self:flex-end;border-bottom-right-radius:3px}
+.msg-bubble.them{background:var(--white);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:3px}
+.msg-bubble .msg-time{font-size:9px;opacity:.6;margin-top:3px;text-align:right}
+.msg-input-row{padding:.9rem 1.2rem;border-top:1px solid var(--border);display:flex;gap:9px;background:var(--white)}
+.msg-input-row input{flex:1;border:1.5px solid var(--border);border-radius:9px;padding:9px 13px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
+.msg-input-row input:focus{border-color:var(--gold)}
+.msg-send-btn{background:var(--dark);color:white;border:none;border-radius:9px;width:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+
+/* DONS */
+.don-page{padding:2rem;max-width:540px;margin:0 auto}
+.don-page h2{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;margin-bottom:.5rem}
+.don-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1rem 0}
+.don-preset{background:var(--white);border:1.5px solid var(--border);border-radius:9px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;font-family:'Syne',sans-serif;font-weight:700;font-size:16px}
+.don-preset:hover,.don-preset.selected{border-color:var(--gold);background:var(--gold-light);color:var(--gold-dark)}
+
+/* USER TIRELIRE */
+.user-tirelire{background:linear-gradient(135deg,#1A1A2E,#16213E);border-radius:13px;padding:1.3rem;color:white;margin-bottom:1.2rem}
+.ut-label{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ut-total{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold)}
+
+/* TOAST */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--dark);border-top:1px solid rgba(255,255,255,.08);z-index:300;padding:.4rem 0 calc(.4rem + env(safe-area-inset-bottom))}
+.mobile-nav-inner{display:flex;justify-content:space-around;align-items:center}
+.mnb{background:none;border:none;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;padding:5px 6px;cursor:pointer;border-radius:7px;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+.mnb i{font-size:20px}
+.mnb.active,.mnb:hover{color:var(--gold)}
+.mnb-wrap{position:relative}
+.mnb-badge{position:absolute;top:-2px;right:0;background:var(--gold);color:var(--dark);width:13px;height:13px;border-radius:50%;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:768px){body{padding-bottom:64px}.mobile-nav{display:block}}
+/* BANK VERIFY */
+.bank-verify-box{background:#EFF6FF;border:1.5px solid var(--blue);border-radius:11px;padding:14px;margin-top:12px}
+.bank-verify-box h4{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.bank-step{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(59,130,246,.15);font-size:12px}
+.bank-step:last-child{border:none}
+.bank-step-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.bank-step-icon.pending{background:#FEF3C7;color:#92400E}
+.bank-step-icon.ok{background:var(--success-bg);color:var(--success-text)}
+.bank-step-icon.err{background:var(--danger-bg);color:var(--danger-text)}
+.verify-btn{background:var(--blue);color:white;border:none;border-radius:8px;padding:8px 14px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:9px;width:100%}
+.card-valid-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;margin-top:5px}
+.card-valid-tag.ok{background:var(--success-bg);color:var(--success-text)}
+.card-valid-tag.err{background:var(--danger-bg);color:var(--danger-text)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--dark);color:var(--white);padding:10px 16px;border-radius:10px;font-size:12px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:6px;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast i{color:var(--gold);font-size:14px}
+.empty-state{text-align:center;padding:2.5rem 1.5rem;color:var(--text2)}
+.empty-state i{font-size:40px;margin-bottom:9px;display:block}
+.empty-state h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.hidden{display:none!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-mini{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:13px;text-align:center}
+.stat-mini-icon{font-size:20px;margin-bottom:3px}
+.stat-mini-val{font-family:'Syne',sans-serif;font-weight:700;font-size:20px}
+.stat-mini-lbl{font-size:10px;color:var(--text2)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="goHome()">MixBoutique<span>.com</span></div>
+  <div class="nav-links">
+    <button class="nb active" id="nb-explore" onclick="showPage('explore')"><i class="ti ti-compass"></i>Explorer</button>
+    <button class="nb" id="nb-sell" onclick="requireAuth('sell')"><i class="ti ti-tag"></i>Vendre</button>
+    <button class="nb" id="nb-orders" onclick="requireAuth('orders')"><i class="ti ti-receipt"></i>Commandes</button>
+    <button class="nb" id="nb-crypto" onclick="showPage('crypto')"><i class="ti ti-currency-bitcoin"></i>Crypto</button>
+    <button class="nb" id="nb-msgs" onclick="requireAuth('msgs')"><i class="ti ti-message-circle"></i>Messages<span id="msg-badge" class="hidden" style="background:var(--red);color:white;font-size:9px;padding:1px 5px;border-radius:8px;margin-left:2px">0</span></button>
+    <button class="nb" id="nb-dons" onclick="showPage('dons')"><i class="ti ti-hand-love"></i>Dons</button>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="requireAuth('cart')"><i class="ti ti-shopping-cart"></i><span class="cart-badge" id="cart-count">0</span></button>
+    <div id="auth-area"><button class="sell-btn" onclick="showPage('auth')"><i class="ti ti-door-enter"></i> Connexion</button></div>
+  </div>
+</nav>
+
+<!-- EXPLORE -->
+<div id="page-explore" class="page active">
+  <div class="hero">
+    <h1>Trouvez votre <span>bonheur</span></h1>
+    <p>Achetez et vendez tout ce que vous voulez en quelques clics.</p>
+    <div class="search-bar"><i class="ti ti-search" aria-hidden="true"></i><input type="text" id="search-input" placeholder="Rechercher un article..." oninput="filterItems()"></div>
+    <div class="cats">
+      <button class="cat-pill active" onclick="filterCat('all',this)"><i class="ti ti-layout-grid"></i>Tout</button>
+      <button class="cat-pill" onclick="filterCat('Vêtements',this)"><i class="ti ti-shirt"></i>Vêtements</button>
+      <button class="cat-pill" onclick="filterCat('Électronique',this)"><i class="ti ti-cpu"></i>Électronique</button>
+      <button class="cat-pill" onclick="filterCat('Maison',this)"><i class="ti ti-home"></i>Maison</button>
+      <button class="cat-pill" onclick="filterCat('Sport',this)"><i class="ti ti-run"></i>Sport</button>
+      <button class="cat-pill" onclick="filterCat('Beauté',this)"><i class="ti ti-sparkles"></i>Beauté</button>
+      <button class="cat-pill" onclick="filterCat('Jeux',this)"><i class="ti ti-device-gamepad-2"></i>Jeux</button>
+      <button class="cat-pill" onclick="filterCat('Livres',this)"><i class="ti ti-book"></i>Livres</button>
+    </div>
+    <div class="region-bar">
+      <i class="ti ti-map-pin" style="color:var(--text3);font-size:14px"></i>
+      <label style="color:var(--text3);font-size:11px">Ma région :</label>
+      <select class="region-select" id="region-select" onchange="onRegionChange()">
+        <option value="">Toute la France</option>
+        <option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option>
+        <option>Provence-Alpes-Côte d'Azur</option><option>Normandie</option>
+        <option>Nouvelle-Aquitaine</option><option>Occitanie</option>
+        <option>Hauts-de-France</option><option>Bretagne</option>
+        <option>Grand Est</option><option>Pays de la Loire</option>
+        <option>Centre-Val de Loire</option><option>Bourgogne-Franche-Comté</option>
+        <option>Corse</option><option>Martinique</option><option>Guadeloupe</option>
+        <option>La Réunion</option><option>Guyane</option>
+      </select>
+      <span id="region-articles" style="font-size:11px;color:var(--gold);margin-left:4px"></span>
+    </div>
+  </div>
+  <div class="section">
+    <div style="font-size:11px;color:var(--text2);margin-bottom:.9rem;display:flex;align-items:center;gap:5px"><i class="ti ti-trending-up"></i><span id="count-text">0 article disponible</span></div>
+    <div class="items-grid" id="items-grid">
+      <div class="empty-state" style="grid-column:1/-1"><i class="ti ti-mood-empty"></i><h3>Aucun article pour le moment</h3><p>Soyez le premier à vendre !</p><button onclick="requireAuth('sell')" style="margin-top:.9rem;background:var(--gold);color:var(--dark);border:none;border-radius:8px;padding:8px 16px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer"><i class="ti ti-speakerphone"></i> Vendre maintenant</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="page-auth" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2 id="auth-title">Connexion</h2>
+      <p class="sub" id="auth-sub">Accédez à votre compte MixBoutique</p>
+      <div id="register-only" class="hidden">
+        <div class="fg"><label class="fl">Nom complet</label><input type="text" class="fi" id="reg-name" placeholder="Prénom Nom"></div>
+        <div class="fg"><label class="fl">Ma région</label>
+          <select class="fi fs" id="reg-region">
+            <option value="">Choisir...</option>
+            <option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option>
+            <option>Provence-Alpes-Côte d'Azur</option><option>Normandie</option>
+            <option>Nouvelle-Aquitaine</option><option>Occitanie</option>
+            <option>Hauts-de-France</option><option>Bretagne</option>
+            <option>Grand Est</option><option>Pays de la Loire</option>
+            <option>Centre-Val de Loire</option><option>Bourgogne-Franche-Comté</option>
+            <option>Corse</option><option>Martinique</option><option>Guadeloupe</option>
+            <option>La Réunion</option><option>Guyane</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Nom d'utilisateur</label><input type="text" class="fi" id="auth-username" placeholder="@username" oninput="checkUsernameAvailable()"><div id="username-hint" style="margin-top:4px"></div></div>
+      <div class="fg"><label class="fl">Mot de passe</label><input type="password" class="fi" id="auth-pass" placeholder="••••••••"></div>
+
+      <button class="btn-sub" id="auth-main-btn" onclick="handleAuth()"><i class="ti ti-login"></i> Se connecter</button>
+      <div class="auth-sw" id="auth-sw">Pas encore de compte ? <span onclick="toggleAuthMode()">S'inscrire</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SELL -->
+<div id="page-sell" class="page">
+  <div class="form-container">
+    <h2>Mettre en vente</h2>
+    <p class="sub">Publiez votre article en quelques instants</p>
+    <div class="fg"><label class="fl">Photos</label>
+      <div class="photo-drop" onclick="document.getElementById('file-input').click()"><i class="ti ti-camera-plus" style="font-size:28px;color:var(--text3)"></i><p style="margin-top:5px;font-size:12px;color:var(--text2)">Cliquer pour ajouter des photos (max 5)</p></div>
+      <input type="file" id="file-input" accept="image/*" multiple onchange="handlePhotos(event)">
+      <div class="photo-previews" id="photo-previews"></div>
+    </div>
+    <div class="fg"><label class="fl">Titre</label><input type="text" class="fi" id="item-title" placeholder="Ex: iPhone 14 Pro, 256 Go"></div>
+    <div class="fg"><label class="fl">Description</label><textarea class="ft fi" id="item-desc" placeholder="Décrivez votre article, état, caractéristiques..."></textarea></div>
+    <div class="row2">
+      <div class="fg"><label class="fl">Catégorie</label>
+        <select class="fi fs" id="item-cat">
+          <option value="">Choisir...</option>
+          <option>Vêtements</option><option>Électronique</option><option>Maison</option>
+          <option>Sport</option><option>Beauté</option><option>Jeux</option><option>Livres</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">État</label>
+        <select class="fi fs" id="item-state">
+          <option value="">Choisir...</option>
+          <option>Neuf</option><option>Très bon état</option><option>Bon état</option><option>État correct</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label class="fl">Prix (€)</label><input type="number" class="fi" id="item-price" placeholder="0.00" min="0" step="0.01"></div>
+      <div class="fg"><label class="fl">Région</label>
+        <select class="fi fs" id="item-region">
+          <option value="">France entière</option>
+          <option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option>
+          <option>Provence-Alpes-Côte d'Azur</option><option>Normandie</option>
+          <option>Nouvelle-Aquitaine</option><option>Occitanie</option>
+          <option>Hauts-de-France</option><option>Bretagne</option>
+          <option>Grand Est</option><option>Pays de la Loire</option>
+          <option>Centre-Val de Loire</option><option>Bourgogne-Franche-Comté</option>
+          <option>Corse</option><option>Martinique</option><option>Guadeloupe</option>
+          <option>La Réunion</option><option>Guyane</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-sub" onclick="publishItem()"><i class="ti ti-rocket"></i> Publier l'annonce</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="page-cart" class="page">
+  <div class="form-container"><h2><i class="ti ti-shopping-cart" style="font-size:19px;vertical-align:-3px;margin-right:5px"></i>Mon panier</h2><div id="cart-content" style="margin-top:1.1rem"></div></div>
+</div>
+
+<!-- ORDERS -->
+<div id="page-orders" class="page">
+  <div class="form-container">
+    <h2><i class="ti ti-package" style="font-size:19px;vertical-align:-3px;margin-right:5px"></i>Mes commandes</h2>
+    <div id="user-tirelire-wrap" style="margin-top:1rem"></div>
+    <div id="orders-content" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="page-payment" class="page">
+  <div class="pay-wrap">
+    <h2 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem">Finaliser le paiement</h2>
+    <p class="sub">Paiement sécurisé & vérifié par email</p>
+    <div class="tab-row">
+      <button class="tab active" id="pt-card" onclick="switchPayTab('card')"><i class="ti ti-credit-card"></i> Carte</button>
+      <button class="tab" id="pt-bank" onclick="switchPayTab('bank')"><i class="ti ti-building-bank"></i> Virement</button>
+      <button class="tab" id="pt-tirelire" onclick="switchPayTab('tirelire')"><i class="ti ti-piggy-bank"></i> Tirelire</button>
+    </div>
+    <div id="pay-card-section">
+      <div class="pay-card-vis">
+        <div class="pay-chip"></div>
+        <div class="pay-num" id="card-num-display">•••• •••• •••• ••••</div>
+        <div class="pay-bottom"><span id="card-name-display">Votre nom</span><span id="card-exp-display">MM/AA</span></div>
+      </div>
+      <div class="fg"><label class="fl">Numéro de carte</label>
+        <input type="text" class="fi" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this);validateCard()">
+        <div id="card-valid-tag"></div>
+      </div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Titulaire</label><input type="text" class="fi" id="card-holder" placeholder="Nom Prénom" oninput="document.getElementById('card-name-display').textContent=this.value||'Votre nom'"></div>
+        <div class="fg"><label class="fl">Exp.</label><input type="text" class="fi" id="card-exp" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"></div>
+      </div>
+      <div class="fg"><label class="fl">CVV</label><input type="password" class="fi" id="card-cvv" placeholder="•••" maxlength="3" style="max-width:80px"></div>
+      <div class="bank-verify-box" id="card-verify-box" style="display:none">
+        <h4><i class="ti ti-building-bank"></i>Vérification bancaire</h4>
+        <div class="bank-step" id="bstep-1"><div class="bank-step-icon pending" id="bicon-1"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Connexion au réseau bancaire</div><div style="font-size:10px;color:var(--text2)" id="btext-1">En attente...</div></div></div>
+        <div class="bank-step" id="bstep-2"><div class="bank-step-icon pending" id="bicon-2"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Vérification de la carte</div><div style="font-size:10px;color:var(--text2)" id="btext-2">En attente...</div></div></div>
+        <div class="bank-step" id="bstep-3"><div class="bank-step-icon pending" id="bicon-3"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Autorisation du paiement</div><div style="font-size:10px;color:var(--text2)" id="btext-3">En attente...</div></div></div>
+        <div class="bank-step" id="bstep-4"><div class="bank-step-icon pending" id="bicon-4"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Confirmation sécurisée 3D Secure</div><div style="font-size:10px;color:var(--text2)" id="btext-4">En attente...</div></div></div>
+      </div>
+      <button class="verify-btn" id="card-verify-btn" onclick="runBankVerify()" style="display:none"><i class="ti ti-credit-card-pay"></i> Vérifier avec ma banque</button>
+    </div>
+    <div id="pay-bank-section" class="hidden">
+      <div class="fg"><label class="fl">IBAN</label><input type="text" class="fi" id="iban-input" placeholder="FR76 1234 5678 9012 3456 789" oninput="validateIBAN()">
+        <div id="iban-valid-tag"></div>
+      </div>
+      <div class="fg"><label class="fl">BIC/SWIFT</label><input type="text" class="fi" id="bic-input" placeholder="BNPAFRPPXXX" oninput="validateBIC()">
+        <div id="bic-valid-tag"></div>
+      </div>
+      <div class="bank-verify-box" id="iban-verify-box" style="display:none">
+        <h4><i class="ti ti-building-bank"></i>Vérification virement SEPA</h4>
+        <div class="bank-step"><div class="bank-step-icon pending" id="sepa-icon-1"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Validation IBAN</div><div style="font-size:10px;color:var(--text2)" id="sepa-text-1">En attente...</div></div></div>
+        <div class="bank-step"><div class="bank-step-icon pending" id="sepa-icon-2"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Vérification BIC / établissement</div><div style="font-size:10px;color:var(--text2)" id="sepa-text-2">En attente...</div></div></div>
+        <div class="bank-step"><div class="bank-step-icon pending" id="sepa-icon-3"><i class="ti ti-clock"></i></div><div><div style="font-weight:600">Autorisation SEPA</div><div style="font-size:10px;color:var(--text2)" id="sepa-text-3">En attente...</div></div></div>
+      </div>
+      <button class="verify-btn" id="iban-verify-btn" onclick="runIBANVerify()" style="display:none"><i class="ti ti-building-bank"></i> Vérifier le virement</button>
+    </div>
+    <div id="pay-tirelire-section" class="hidden">
+      <div class="tirelire-tab">
+        <h4><i class="ti ti-piggy-bank" style="font-size:18px;color:var(--gold-dark)"></i>Payer avec la Tirelire MixBoutique</h4>
+        <div class="ut-label">Solde disponible</div>
+        <div id="tirelire-solde-display" class="solde" style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold-dark);margin-bottom:10px">— €</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:8px">Entrez le code Tirelire à 50 chiffres pour débiter la tirelire admin.</div>
+        <div class="fg"><label class="fl">Code Tirelire (50 chiffres)</label>
+          <input type="password" class="tirelire-code-input" id="tirelire-code-input" placeholder="Entrez le code secret à 50 chiffres..." maxlength="50" oninput="checkTirelireCode()">
+          <div style="font-size:10px;color:var(--text2);margin-top:4px" id="tirelire-code-len">0 / 50 chiffres</div>
+        </div>
+        <div id="tirelire-code-ok" class="hidden" style="background:var(--success-bg);color:var(--success-text);border-radius:7px;padding:8px 11px;font-size:11px;font-weight:600;margin-top:5px"><i class="ti ti-check"></i> Code valide — Tirelire débloquée !</div>
+      </div>
+    </div>
+    <div class="email-box"><i class="ti ti-shield-check" style="font-size:16px;flex-shrink:0;margin-top:1px"></i>
+      <div><strong>Vérification email requise</strong><p style="margin-top:2px;opacity:.8">Un code de confirmation sera envoyé pour valider votre identité.</p>
+        <input type="email" class="fi" id="pay-email" placeholder="votre@email.com" style="margin-top:6px;background:rgba(255,255,255,.7)">
+      </div>
+    </div>
+    <div id="pay-summary" style="margin-bottom:1rem"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="showPage('cart')"><i class="ti ti-arrow-left"></i> Annuler</button>
+      <button class="btn-pay" onclick="processPayment()"><i class="ti ti-wallet"></i> Payer <span id="pay-amount-btn"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CRYPTO -->
+<div id="page-crypto" class="page">
+  <div class="crypto-hero">
+    <h2><i class="ti ti-currency-bitcoin" style="color:var(--gold);margin-right:6px;vertical-align:-4px"></i>Marchés Crypto</h2>
+    <p style="color:var(--text2);font-size:12px">Achetez, vendez et négociez des cryptomonnaies</p>
+    <div class="crypto-stats">
+      <div class="cstat"><div class="cstat-lbl">Cap. totale</div><div class="cstat-val">$2.41T</div></div>
+      <div class="cstat"><div class="cstat-lbl">Volume 24h</div><div class="cstat-val g">$89.3B</div></div>
+      <div class="cstat"><div class="cstat-lbl">Mon portfolio</div><div class="cstat-val" id="portfolio-total">$0.00</div></div>
+    </div>
+  </div>
+  <div class="crypto-body">
+    <div class="market-list">
+      <div class="market-search"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Chercher une crypto..." oninput="filterCoins(this.value)"></div>
+      <div class="mhdr"><span>Crypto</span><span>Prix</span><span>24h</span><span>Volume</span></div>
+      <div id="coin-list"></div>
+    </div>
+    <div class="trade-panel" id="trade-panel">
+      <div class="empty-state" style="padding:2.5rem 1rem"><i class="ti ti-chart-candlestick"></i><h3>Sélectionnez une crypto</h3><p style="font-size:11px">Choisissez un actif pour trader</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGES -->
+<div id="page-msgs" class="page">
+  <div class="msg-layout">
+    <div class="msg-sidebar">
+      <h3><i class="ti ti-message-circle" style="font-size:16px;vertical-align:-2px;margin-right:5px"></i>Messages</h3>
+      <div id="conv-list"><div style="color:var(--text2);font-size:12px;padding:10px 0">Aucune conversation</div></div>
+    </div>
+    <div class="msg-main" id="msg-main">
+      <div class="msg-header"><div style="width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px"><i class="ti ti-message-circle" style="color:var(--text3)"></i></div><div><h4 id="msg-contact-name" style="color:var(--text2)">Sélectionnez une conversation</h4></div></div>
+      <div class="msg-messages" id="msg-messages"></div>
+      <div class="msg-input-row" id="msg-input-row">
+        <input type="text" id="msg-input" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="msg-send-btn" onclick="sendMsg()"><i class="ti ti-send"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DONS -->
+<div id="page-dons" class="page">
+  <div class="don-page">
+    <h2><i class="ti ti-heart" style="color:var(--red);margin-right:6px;vertical-align:-3px"></i>Faire un don</h2>
+    <p class="sub">Soutenez MixBoutique.com — votre don va directement dans notre tirelire</p>
+    <div style="background:linear-gradient(135deg,#0F0C29,#1a1a3e);border-radius:13px;padding:1.3rem;color:white;margin-bottom:1.5rem">
+      <div style="font-size:11px;color:rgba(255,255,255,.55);margin-bottom:4px">Tirelire MixBoutique</div>
+      <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold)" id="don-piggy-display">0.00 €</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:5px">Merci à tous nos donateurs !</div>
+    </div>
+    <div class="fg"><label class="fl">Montant du don</label>
+      <div class="don-presets">
+        <div class="don-preset" onclick="selectDon(1,this)">1 €</div>
+        <div class="don-preset" onclick="selectDon(5,this)">5 €</div>
+        <div class="don-preset" onclick="selectDon(10,this)">10 €</div>
+        <div class="don-preset" onclick="selectDon(20,this)">20 €</div>
+      </div>
+      <input type="number" class="fi" id="don-amount" placeholder="Autre montant (€)" min="0.5" step="0.5">
+    </div>
+    <div class="fg"><label class="fl">Votre nom (optionnel)</label><input type="text" class="fi" id="don-name" placeholder="Anonyme"></div>
+    <div class="fg"><label class="fl">Message (optionnel)</label><textarea class="ft fi" id="don-msg" placeholder="Laissez un message de soutien..."></textarea></div>
+    <div class="email-box"><i class="ti ti-mail" style="font-size:15px;flex-shrink:0;margin-top:1px"></i>
+      <div>Email pour confirmation<input type="email" class="fi" id="don-email" placeholder="votre@email.com" style="margin-top:5px;background:rgba(255,255,255,.7)"></div>
+    </div>
+    <div class="tab-row">
+      <button class="tab active" id="dpt-card" onclick="switchDonTab('card')"><i class="ti ti-credit-card"></i> Carte</button>
+      <button class="tab" id="dpt-bank" onclick="switchDonTab('bank')"><i class="ti ti-building-bank"></i> Virement</button>
+    </div>
+    <div id="don-card-section">
+      <div class="fg"><label class="fl">Numéro de carte</label><input type="text" class="fi" id="don-card-num" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Titulaire</label><input type="text" class="fi" id="don-card-holder" placeholder="Nom Prénom"></div>
+        <div class="fg"><label class="fl">Exp. / CVV</label><input type="text" class="fi" id="don-card-exp" placeholder="MM/AA"></div>
+      </div>
+    </div>
+    <div id="don-bank-section" class="hidden">
+      <div class="fg"><label class="fl">IBAN</label><input type="text" class="fi" placeholder="FR76 ..."></div>
+    </div>
+    <button class="btn-sub" style="background:var(--red)" onclick="processDon()"><i class="ti ti-heart"></i> Faire un don</button>
+  </div>
+</div>
+
+<!-- ADMIN GATE -->
+<div id="page-admin-gate" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:1.1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--admin-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 9px;font-size:22px;color:var(--admin)"><i class="ti ti-shield-lock"></i></div>
+        <h2>Accès Admin</h2>
+        <p class="sub">Zone réservée — EthanMarty & Timéo Dubart uniquement</p>
+      </div>
+      <div class="otp-info"><i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0;margin-top:1px"></i><span>Seuls <strong>EthanMarty</strong> et <strong>Timéo Dubart</strong> disposent du code admin à 40 chiffres.</span></div>
+      <div class="fg">
+        <label class="fl">Code admin (40 chiffres)</label>
+        <input type="password" class="code-in" id="admin-code-input" placeholder="Entrez le code à 40 chiffres..." maxlength="40" oninput="checkAdminCode()" style="font-size:14px;letter-spacing:3px">
+        <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text2)" id="admin-code-len">0 / 40</span></div>
+      </div>
+      <button class="btn-sub" id="admin-enter-btn" onclick="enterAdmin()" style="background:var(--admin);opacity:.5" disabled><i class="ti ti-shield-lock"></i> Entrer dans l'admin</button>
+      <div style="text-align:center;margin-top:.9rem"><button onclick="showPage('explore')" style="background:none;border:none;color:var(--text2);font-size:11px;cursor:pointer"><i class="ti ti-arrow-left"></i> Retour</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="page-admin" class="page">
+  <div class="admin-top">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div style="width:30px;height:30px;border-radius:7px;background:var(--admin-bg);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--admin)"><i class="ti ti-shield"></i></div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:14px">Panel Admin — MixBoutique.com</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span id="admin-logged-as" style="font-size:11px;color:var(--text2)"></span>
+      <button onclick="showPage('explore')" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--white);border-radius:7px;padding:5px 11px;font-size:11px;cursor:pointer"><i class="ti ti-x"></i> Quitter</button>
+    </div>
+  </div>
+  <div style="padding:1.3rem 1.5rem;max-width:960px;margin:0 auto">
+    <div class="piggy-card">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:8px">
+        <div style="font-size:32px"><i class="ti ti-piggy-bank"></i></div>
+        <div>
+          <div class="piggy-label">Tirelire MixBoutique.com</div>
+          <div class="piggy-total" id="piggy-amount">0.00 €</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:3px">Code Tirelire (50 chiffres) :</div>
+          <div style="font-family:'Syne',sans-serif;font-size:10px;color:var(--gold);letter-spacing:1px;word-break:break-all;max-width:280px;line-height:1.6" id="tirelire-code-display">••••••••••••••••••••••••••••••••••••••••••••••••••</div>
+          <button onclick="toggleShowTirelireCode()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:10px;cursor:pointer;margin-top:4px" id="tirelire-code-toggle"><i class="ti ti-eye"></i> Afficher le code</button>
+        </div>
+      </div>
+      <div class="piggy-stats">
+        <div class="pstat"><div class="pstat-lbl">Commissions ventes (10%)</div><div class="pstat-val g" id="piggy-sales">0.00 €</div></div>
+        <div class="pstat"><div class="pstat-lbl">Frais crypto (0.1%)</div><div class="pstat-val g" id="piggy-crypto">0.00 €</div></div>
+        <div class="pstat"><div class="pstat-lbl">Dons reçus</div><div class="pstat-val g" id="piggy-dons">0.00 €</div></div>
+        <div class="pstat"><div class="pstat-lbl">Tirelire dépensée</div><div class="pstat-val" id="piggy-spent">0.00 €</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:1.2rem">
+      <div class="stat-mini"><div class="stat-mini-icon" style="color:var(--gold)"><i class="ti ti-users"></i></div><div class="stat-mini-val" id="admin-users">0</div><div class="stat-mini-lbl">Utilisateurs</div></div>
+      <div class="stat-mini"><div class="stat-mini-icon" style="color:var(--blue)"><i class="ti ti-package"></i></div><div class="stat-mini-val" id="admin-items">0</div><div class="stat-mini-lbl">Articles</div></div>
+      <div class="stat-mini"><div class="stat-mini-icon" style="color:var(--green)"><i class="ti ti-receipt"></i></div><div class="stat-mini-val" id="admin-orders">0</div><div class="stat-mini-lbl">Commandes</div></div>
+      <div class="stat-mini"><div class="stat-mini-icon" style="color:var(--admin)"><i class="ti ti-currency-bitcoin"></i></div><div class="stat-mini-val" id="admin-trades">0</div><div class="stat-mini-lbl">Trades crypto</div></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="atab active" id="atab-products" onclick="switchAdminTab('products')"><i class="ti ti-store"></i> Produits & Soldes</button>
+      <button class="atab" id="atab-users" onclick="switchAdminTab('users')"><i class="ti ti-users"></i> Utilisateurs</button>
+      <button class="atab" id="atab-log" onclick="switchAdminTab('log')"><i class="ti ti-activity"></i> Journal</button>
+    </div>
+
+    <div id="admin-tab-products">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">Gestion des produits & soldes</h3>
+        <span style="font-size:11px;color:var(--text2)" id="products-count">0 articles</span>
+      </div>
+      <div id="admin-products-list"></div>
+    </div>
+
+    <div id="admin-tab-users" class="hidden">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:.9rem">Comptes utilisateurs</h3>
+      <div id="admin-users-list"></div>
+    </div>
+
+    <div id="admin-tab-log" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">Journal d'activités</h3>
+        <span style="font-size:11px;color:var(--text2)" id="log-count">0 événements</span>
+      </div>
+      <div id="admin-log"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <button class="mnb" onclick="showPage('explore')"><i class="ti ti-compass"></i>Explorer</button>
+    <button class="mnb" onclick="requireAuth('sell')"><i class="ti ti-tag"></i>Vendre</button>
+    <button class="mnb" onclick="showPage('crypto')"><i class="ti ti-currency-bitcoin"></i>Crypto</button>
+    <div class="mnb-wrap">
+      <button class="mnb" onclick="requireAuth('cart')"><i class="ti ti-shopping-cart"></i>Panier</button>
+      <span class="mnb-badge" id="mnb-cart-count">0</span>
+    </div>
+    <button class="mnb" onclick="requireAuth('msgs')"><i class="ti ti-message-circle"></i>Messages</button>
+    <button class="mnb" onclick="showPage('dons')"><i class="ti ti-hand-love"></i>Dons</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-check-circle"></i><span id="toast-msg"></span></div>
+
+<script>
+// ============================================================
+// CODES SECRETS
+// ============================================================
+const ADMIN_CODE  = '1234567890123456789012345678901234567890'; // 40 chiffres
+const TIRELIRE_CODE = '12345678901234567890123456789012345678901234567890'; // 50 chiffres
+const ADMIN_USERS = ['EthanMarty','Timéo Dubart','TiméoDubart'];
+const COMMISSION  = 0.10; // 10%
+
+// ============================================================
+// STATE
+// ============================================================
+let S = {
+  items:[],cart:[],orders:[],accounts:{},currentUser:null,
+  portfolio:{},selectedCoin:null,tradeMode:'buy',activeCat:'all',
+  photoUrls:[],authMode:'login',pendingOTP:null,pendingPage:null,
+  log:[],
+  piggy:{total:0,sales:0,crypto:0,dons:0,spent:0},
+  userTirelires:{}, // username -> {balance, log[]}
+  messages:{},      // "u1__u2" -> [{from,text,time}]
+  activeConv:null,
+  tirelireCodeVisible:false,
+  selectedRegion:''
+};
+
+function loadS(){try{const s=localStorage.getItem('mbS2');if(s){const p=JSON.parse(s);Object.assign(S,p);}}catch(e){}}
+function saveS(){try{localStorage.setItem('mbS2',JSON.stringify(S));}catch(e){}}
+
+const COINS=[
+  {id:'btc',name:'Bitcoin',sym:'BTC',color:'#F7931A',price:67420,change:2.34,vol:'$42.1B'},
+  {id:'eth',name:'Ethereum',sym:'ETH',color:'#627EEA',price:3540,change:-1.12,vol:'$18.7B'},
+  {id:'sol',name:'Solana',sym:'SOL',color:'#9945FF',price:185.4,change:5.67,vol:'$8.2B'},
+  {id:'bnb',name:'BNB',sym:'BNB',color:'#F3BA2F',price:605,change:0.89,vol:'$5.1B'},
+  {id:'xrp',name:'XRP',sym:'XRP',color:'#0085C0',price:0.582,change:-0.45,vol:'$3.8B'},
+  {id:'ada',name:'Cardano',sym:'ADA',color:'#0033AD',price:0.449,change:3.21,vol:'$1.2B'},
+  {id:'doge',name:'Dogecoin',sym:'DOGE',color:'#C2A633',price:0.163,change:8.44,vol:'$2.5B'},
+  {id:'dot',name:'Polkadot',sym:'DOT',color:'#E6007A',price:7.82,change:-2.33,vol:'$0.9B'},
+  {id:'avax',name:'Avalanche',sym:'AVAX',color:'#E84142',price:38.9,change:1.78,vol:'$1.1B'},
+  {id:'link',name:'Chainlink',sym:'LINK',color:'#2A5ADA',price:14.6,change:4.15,vol:'$0.7B'},
+];
+
+// ============================================================
+// UTILS
+// ============================================================
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.querySelector('i').className='ti '+(type==='ok'?'ti-check-circle':'ti-alert-circle');
+  t.style.borderLeft=type==='ok'?'3px solid var(--gold)':'3px solid var(--red)';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+}
+function logEvent(type,title,amount,user){
+  S.log.unshift({type,title,amount:amount||0,user:user||S.currentUser?.username||'Visiteur',time:new Date().toLocaleString('fr-FR')});
+  if(S.log.length>500)S.log=S.log.slice(0,500);
+  saveS();
+}
+function now(){return new Date().toLocaleString('fr-FR');}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  const nb=document.getElementById('nb-'+id);
+  if(nb)nb.classList.add('active');
+  if(id==='cart')renderCart();
+  if(id==='orders'){renderUserTirelire();renderOrders();}
+  if(id==='crypto')renderCoins(COINS);
+  if(id==='admin')renderAdmin();
+  if(id==='msgs'){renderConvList();renderActiveConv();}
+  if(id==='dons')renderDonPiggy();
+  if(id==='explore')updateGrid();
+}
+function goHome(){showPage('explore');}
+function requireAuth(dest){
+  if(!S.currentUser){S.pendingPage=dest;showPage('auth');}
+  else showPage(dest);
+}
+
+// ============================================================
+// AUTH NAV
+// ============================================================
+function updateAuthNav(){
+  const area=document.getElementById('auth-area');
+  if(S.currentUser){
+    const isA=ADMIN_USERS.includes(S.currentUser.username);
+    area.innerHTML=`<div style="display:flex;align-items:center;gap:6px">
+      ${isA?`<button class="admin-btn-nav" onclick="showPage('admin-gate')"><i class="ti ti-tool"></i>Admin</button>`:''}
+      <div class="user-menu" onclick="logout()"><i class="ti ti-user"></i>${S.currentUser.username}<i class="ti ti-logout" style="font-size:11px;color:var(--text3)"></i></div>
+    </div>`;
+  } else {
+    area.innerHTML=`<button class="sell-btn" onclick="showPage('auth')"><i class="ti ti-door-enter"></i> Connexion</button>`;
+  }
+  updateMsgBadge();
+}
+function logout(){S.currentUser=null;saveS();updateAuthNav();showPage('explore');toast('Déconnecté');}
+
+// ============================================================
+// AUTH
+// ============================================================
+let authIsReg=false;
+function toggleAuthMode(){
+  authIsReg=!authIsReg;
+  document.getElementById('auth-title').textContent=authIsReg?'Créer un compte':'Connexion';
+  document.getElementById('auth-sub').textContent=authIsReg?'Rejoignez MixBoutique.com':'Accédez à votre compte';
+  document.getElementById('auth-main-btn').innerHTML=authIsReg?'<i class="ti ti-user-plus"></i> S\'inscrire':'<i class="ti ti-login"></i> Se connecter';
+  document.getElementById('auth-sw').innerHTML=authIsReg?'Déjà un compte ? <span onclick="toggleAuthMode()">Se connecter</span>':"Pas encore de compte ? <span onclick='toggleAuthMode()'>S'inscrire</span>";
+  document.getElementById('register-only').classList.toggle('hidden',!authIsReg);
+  const hint=document.getElementById('username-hint');if(hint)hint.innerHTML='';
+}
+function checkUsernameAvailable(){
+  if(!authIsReg)return;
+  const un=document.getElementById('auth-username').value.trim();
+  const hint=document.getElementById('username-hint');if(!hint)return;
+  if(!un){hint.innerHTML='';return;}
+  if(un.length<3){hint.innerHTML=`<span style="color:var(--text2);font-size:10px"><i class="ti ti-info-circle"></i> Minimum 3 caractères</span>`;return;}
+  if(S.accounts[un]){
+    hint.innerHTML=`<span style="color:var(--danger-text);font-size:10px;font-weight:600"><i class="ti ti-x"></i> Ce pseudo est déjà pris</span>`;
+  } else {
+    hint.innerHTML=`<span style="color:var(--success-text);font-size:10px;font-weight:600"><i class="ti ti-check"></i> Pseudo disponible !</span>`;
+  }
+}
+function handleAuth(){
+  const un=document.getElementById('auth-username').value.trim();
+  const pass=document.getElementById('auth-pass').value;
+  if(!un||!pass){toast('Remplissez tous les champs','err');return;}
+  if(authIsReg){
+    if(S.accounts[un]){toast('Ce pseudo est déjà pris — choisis-en un autre','err');return;}
+    if(un.length<3){toast('Pseudo trop court (min 3 caractères)','err');return;}
+    const name=document.getElementById('reg-name').value.trim()||un;
+    const region=document.getElementById('reg-region').value;
+    S.accounts[un]={username:un,name,pass,region,joined:now()};
+    if(!S.userTirelires[un])S.userTirelires[un]={balance:0,log:[]};
+    logEvent('reg','Inscription : '+un,0,un);
+    S.currentUser=S.accounts[un];
+  } else {
+    const acc=S.accounts[un];
+    if(!acc){toast('Compte introuvable','err');return;}
+    if(acc.pass!==pass){toast('Mot de passe incorrect','err');return;}
+    S.currentUser=acc;
+  }
+  saveS();updateAuthNav();
+  toast('Bienvenue, '+S.currentUser.username+' !');
+  const dest=S.pendingPage||'explore';S.pendingPage=null;
+  showPage(dest);
+}
+
+// ============================================================
+// PHOTOS
+// ============================================================
+function handlePhotos(e){
+  const files=Array.from(e.target.files).slice(0,5);
+  S.photoUrls=files.map(f=>URL.createObjectURL(f));
+  document.getElementById('photo-previews').innerHTML=S.photoUrls.map(u=>`<img src="${u}" class="photo-thumb">`).join('');
+}
+
+// ============================================================
+// SELL / ITEMS
+// ============================================================
+function publishItem(){
+  if(!S.currentUser){showPage('auth');return;}
+  const title=document.getElementById('item-title').value.trim();
+  const price=parseFloat(document.getElementById('item-price').value);
+  const cat=document.getElementById('item-cat').value;
+  const region=document.getElementById('item-region').value;
+  if(!title||!price||price<=0||!cat){toast('Remplissez titre, catégorie et prix','err');return;}
+  const emojis={Vêtements:'👕',Électronique:'📱',Maison:'🏠',Sport:'⚽',Beauté:'💄',Jeux:'🎮',Livres:'📚',Autre:'📦'};
+  const item={id:Date.now(),title,price,originalPrice:price,cat,state:document.getElementById('item-state').value,
+    seller:S.currentUser.username,region:region||'',emoji:emojis[cat]||'📦',
+    img:S.photoUrls[0]||null,imgs:[...S.photoUrls],sale:false,salePercent:0,desc:document.getElementById('item-desc').value.trim()};
+  S.items.unshift(item);
+  logEvent('add','Article ajouté : '+title+' ('+price.toFixed(2)+'€)',0);
+  saveS();updateGrid();
+  toast('Annonce publiée !');
+  ['item-title','item-price','item-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('item-cat').value='';document.getElementById('item-region').value='';
+  document.getElementById('photo-previews').innerHTML='';S.photoUrls=[];
+  showPage('explore');
+}
+
+// ============================================================
+// FILTER / GRID
+// ============================================================
+function filterCat(cat,el){
+  S.activeCat=cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');updateGrid();
+}
+function filterItems(){updateGrid();}
+function onRegionChange(){
+  S.selectedRegion=document.getElementById('region-select').value;
+  updateGrid();
+}
+function updateGrid(){
+  const q=(document.getElementById('search-input')?.value||'').toLowerCase();
+  const reg=S.selectedRegion;
+  let filtered=S.items.filter(i=>{
+    const mc=S.activeCat==='all'||i.cat===S.activeCat;
+    const mq=!q||i.title.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q);
+    const mr=!reg||!i.region||i.region===reg;
+    return mc&&mq&&mr;
+  });
+  const regItems=reg?S.items.filter(i=>i.region===reg):[];
+  const regEl=document.getElementById('region-articles');
+  if(regEl&&reg)regEl.textContent=regItems.length+' article(s) de votre région';
+  else if(regEl)regEl.textContent='';
+  document.getElementById('count-text').textContent=filtered.length+' article'+(filtered.length>1?'s':'')+' disponible'+(filtered.length>1?'s':'');
+  const grid=document.getElementById('items-grid');
+  if(!grid)return;
+  if(!filtered.length){
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-mood-empty"></i><h3>Aucun article trouvé</h3><p>Modifiez vos filtres ou votre région</p></div>`;return;
+  }
+  // Trier : région en premier
+  if(reg)filtered.sort((a,b)=>(b.region===reg?1:0)-(a.region===reg?1:0));
+  grid.innerHTML=filtered.map(item=>{
+    const isReg=reg&&item.region===reg;
+    return `<div class="item-card">
+      ${item.img?`<div class="item-img"><img src="${item.img}" alt="${item.title}"></div>`:`<div class="item-img">${item.emoji}</div>`}
+      <div class="badge-new">Nouveau</div>
+      ${item.sale?`<div class="badge-sale">-${item.salePercent}%</div>`:''}
+      <div class="item-body">
+        <div class="item-seller"><i class="ti ti-user" style="font-size:10px"></i> ${item.seller}${item.state?` <span style="background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:9px">${item.state}</span>`:''}</div>
+        <div class="item-name">${item.title}</div>
+        <div class="item-price-wrap">
+          <div class="item-price">${item.price.toFixed(2)} €</div>
+          ${item.sale?`<div class="item-price-old">${item.originalPrice.toFixed(2)} €</div><div class="item-sale-badge">-${item.salePercent}%</div>`:''}
+        </div>
+        ${item.region?`<div class="item-region"><i class="ti ti-map-pin" style="font-size:9px"></i> ${item.region}${isReg?' <span style="color:var(--gold-dark);font-weight:700">· Près de chez vous</span>':''}</div>`:''}
+        <div class="item-actions">
+          <button class="btn-add" onclick="addToCart(${item.id})"><i class="ti ti-basket-plus"></i> Ajouter</button>
+          <button class="btn-msg" onclick="startConvFromItem('${item.seller}','${item.title}')" title="Contacter le vendeur"><i class="ti ti-brand-telegram"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// CART
+// ============================================================
+function addToCart(id){
+  if(!S.currentUser){showPage('auth');return;}
+  const item=S.items.find(i=>i.id===id);if(!item)return;
+  if(item.seller===S.currentUser.username){toast('Vous ne pouvez pas acheter votre propre article','err');return;}
+  const ex=S.cart.find(c=>c.id===id);
+  if(ex)ex.qty=(ex.qty||1)+1;
+  else S.cart.push({...item,qty:1});
+  updateCartBadge();saveS();toast('"'+item.title+'" ajouté au panier');
+}
+function updateCartBadge(){
+  const n=S.cart.reduce((a,b)=>a+(b.qty||1),0);
+  document.getElementById('cart-count').textContent=n;
+  const mb=document.getElementById('mnb-cart-count');
+  if(mb){mb.textContent=n;mb.style.display=n>0?'flex':'none';}
+}
+
+// ── CARD VALIDATION (Luhn) ──────────────────────────────────
+function luhn(num){
+  let s=0,alt=false;
+  for(let i=num.length-1;i>=0;i--){
+    let d=parseInt(num[i]);
+    if(alt){d*=2;if(d>9)d-=9;}
+    s+=d;alt=!alt;
+  }
+  return s%10===0;
+}
+function getCardType(num){
+  if(/^4/.test(num))return{name:'Visa',icon:'ti-credit-card'};
+  if(/^5[1-5]/.test(num)||/^2[2-7]/.test(num))return{name:'Mastercard',icon:'ti-credit-card'};
+  if(/^3[47]/.test(num))return{name:'Amex',icon:'ti-credit-card'};
+  if(/^6/.test(num))return{name:'Carte Bancaire',icon:'ti-credit-card'};
+  return null;
+}
+function validateCard(){
+  const raw=document.getElementById('card-num').value.replace(/\s/g,'');
+  const tag=document.getElementById('card-valid-tag');
+  const vbtn=document.getElementById('card-verify-btn');
+  const vbox=document.getElementById('card-verify-box');
+  if(raw.length<13){tag.innerHTML='';if(vbtn)vbtn.style.display='none';if(vbox)vbox.style.display='none';return;}
+  const type=getCardType(raw);
+  const valid=luhn(raw)&&raw.length>=15&&raw.length<=16;
+  tag.innerHTML=`<span class="card-valid-tag ${valid?'ok':'err'}"><i class="ti ${valid?'ti-check':'ti-x'}"></i> ${valid?(type?type.name+' — Carte valide':'Carte valide'):'Numéro invalide'}</span>`;
+  if(valid&&vbtn){vbtn.style.display='block';vbox.style.display='block';}
+  else if(vbtn){vbtn.style.display='none';vbox.style.display='none';}
+  // Reset steps
+  [1,2,3,4].forEach(i=>{setBankStep('bicon-'+i,'btext-'+i,'pending','En attente...');});
+}
+
+let bankVerified=false;
+let ibanVerified=false;
+
+function setBankStep(iconId,textId,status,text){
+  const ic=document.getElementById(iconId);
+  const tx=document.getElementById(textId);
+  if(!ic||!tx)return;
+  ic.className='bank-step-icon '+status;
+  ic.innerHTML=status==='ok'?'<i class="ti ti-check"></i>':status==='err'?'<i class="ti ti-x"></i>':'<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i>';
+  tx.textContent=text;
+}
+
+function runBankVerify(){
+  bankVerified=false;
+  const btn=document.getElementById('card-verify-btn');
+  btn.disabled=true;btn.textContent='Vérification en cours...';
+  const steps=[
+    {icon:'bicon-1',text:'btext-1',delay:600,msg:'Connecté au réseau Visa/MC'},
+    {icon:'bicon-2',text:'btext-2',delay:1300,msg:'Carte authentifiée'},
+    {icon:'bicon-3',text:'btext-3',delay:2000,msg:'Paiement autorisé'},
+    {icon:'bicon-4',text:'btext-4',delay:2800,msg:'3D Secure validé ✓'},
+  ];
+  steps.forEach((s,i)=>{
+    setTimeout(()=>{
+      setBankStep(s.icon,s.text,'pending','En cours...');
+      setTimeout(()=>{
+        setBankStep(s.icon,s.text,'ok',s.msg);
+        if(i===steps.length-1){
+          bankVerified=true;
+          btn.textContent='✓ Banque vérifiée — Prêt à payer';
+          btn.style.background='var(--green)';
+          btn.disabled=false;
+          toast('Carte vérifiée avec succès !');
+        }
+      },300);
+    },s.delay);
+  });
+}
+
+// ── IBAN VALIDATION ─────────────────────────────────────────
+function validateIBAN(){
+  const raw=document.getElementById('iban-input').value.replace(/\s/g,'').toUpperCase();
+  const tag=document.getElementById('iban-valid-tag');
+  const vbtn=document.getElementById('iban-verify-btn');
+  const vbox=document.getElementById('iban-verify-box');
+  // Basic IBAN check: 2 letters + 2 digits + up to 30 alphanum
+  const valid=/^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$/.test(raw)&&ibanChecksum(raw);
+  if(raw.length<8){tag.innerHTML='';if(vbtn)vbtn.style.display='none';if(vbox)vbox.style.display='none';return;}
+  tag.innerHTML=`<span class="card-valid-tag ${valid?'ok':'err'}"><i class="ti ${valid?'ti-check':'ti-x'}"></i> ${valid?'IBAN valide':'IBAN invalide'}</span>`;
+  if(valid){if(vbtn)vbtn.style.display='block';if(vbox)vbox.style.display='block';}
+  else{if(vbtn)vbtn.style.display='none';if(vbox)vbox.style.display='none';}
+}
+function ibanChecksum(iban){
+  const rearr=iban.slice(4)+iban.slice(0,4);
+  const num=rearr.split('').map(c=>{const n=c.charCodeAt(0);return n>=65?String(n-55):c;}).join('');
+  let rem=0;
+  for(let i=0;i<num.length;i+=7){rem=parseInt(String(rem)+num.slice(i,i+7))%97;}
+  return rem===1;
+}
+function validateBIC(){
+  const raw=document.getElementById('bic-input').value.trim().toUpperCase();
+  const tag=document.getElementById('bic-valid-tag');
+  const valid=/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(raw);
+  if(raw.length<8){tag.innerHTML='';return;}
+  tag.innerHTML=`<span class="card-valid-tag ${valid?'ok':'err'}"><i class="ti ${valid?'ti-check':'ti-x'}"></i> ${valid?'BIC valide':'BIC invalide'}</span>`;
+}
+function runIBANVerify(){
+  ibanVerified=false;
+  const btn=document.getElementById('iban-verify-btn');
+  btn.disabled=true;btn.textContent='Vérification SEPA en cours...';
+  const steps=[
+    {icon:'sepa-icon-1',text:'sepa-text-1',delay:700,msg:'IBAN validé — FR détecté'},
+    {icon:'sepa-icon-2',text:'sepa-text-2',delay:1500,msg:'BIC reconnu (SEPA zone)'},
+    {icon:'sepa-icon-3',text:'sepa-text-3',delay:2400,msg:'Virement SEPA autorisé ✓'},
+  ];
+  steps.forEach((s,i)=>{
+    setTimeout(()=>{
+      setBankStep(s.icon,s.text,'pending','En cours...');
+      setTimeout(()=>{
+        setBankStep(s.icon,s.text,'ok',s.msg);
+        if(i===steps.length-1){
+          ibanVerified=true;
+          btn.textContent='✓ Virement vérifié — Prêt à payer';
+          btn.style.background='var(--green)';
+          btn.disabled=false;
+          toast('Virement SEPA vérifié !');
+        }
+      },400);
+    },s.delay);
+  });
+}
+
+// Spin animation for loader
+const spinStyle=document.createElement('style');
+spinStyle.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+function removeFromCart(id){S.cart=S.cart.filter(c=>c.id!==id);updateCartBadge();saveS();renderCart();}
+function renderCart(){
+  const el=document.getElementById('cart-content');if(!el)return;
+  if(!S.cart.length){el.innerHTML=`<div class="empty-state"><i class="ti ti-shopping-cart-off"></i><h3>Panier vide</h3><p>Ajoutez des articles depuis l'exploration</p></div>`;return;}
+  const sub=S.cart.reduce((a,b)=>a+b.price*(b.qty||1),0);
+  const com=sub*COMMISSION;
+  const total=+(sub+com).toFixed(2);
+  el.innerHTML=S.cart.map(item=>`<div class="cart-item">
+    <div class="ci-img">${item.img?`<img src="${item.img}" alt="${item.title}">`:'<span style="font-size:22px">'+item.emoji+'</span>'}</div>
+    <div class="ci-info"><div class="ci-name">${item.title}</div><div class="ci-seller">Vendu par ${item.seller} · Qté: ${item.qty||1}</div></div>
+    <div class="ci-price">${(item.price*(item.qty||1)).toFixed(2)} €</div>
+    <button class="ci-remove" onclick="removeFromCart(${item.id})"><i class="ti ti-circle-minus"></i></button>
+  </div>`).join('')+`<div class="cart-summary">
+    <div class="sr"><span>Sous-total</span><span>${sub.toFixed(2)} €</span></div>
+    <div class="sr"><span>Commission MixBoutique (10%)</span><span>${com.toFixed(2)} €</span></div>
+    <div class="sr"><span>Total</span><span>${total.toFixed(2)} €</span></div>
+    <button class="btn-checkout" onclick="openPayment()"><i class="ti ti-shopping-bag"></i> Payer ${total} €</button>
+  </div>`;
+}
+
+// ============================================================
+// PAYMENT
+// ============================================================
+let payMode='card';
+function openPayment(){
+  if(!S.cart.length)return;
+  const sub=S.cart.reduce((a,b)=>a+b.price*(b.qty||1),0);
+  const total=+(sub*(1+COMMISSION)).toFixed(2);
+  document.getElementById('pay-amount-btn').textContent=total+' €';
+  document.getElementById('pay-summary').innerHTML=`<div style="background:var(--surface);border-radius:8px;padding:10px;font-size:12px"><strong>${S.cart.length} article(s)</strong> · <span style="color:var(--gold-dark);font-weight:700">${total} €</span></div>`;
+  // Refresh tirelire solde
+  const tir=S.piggy;
+  document.getElementById('tirelire-solde-display').textContent=(tir.total-tir.spent).toFixed(2)+' €';
+  switchPayTab('card');
+  showPage('payment');
+}
+function switchPayTab(mode){
+  payMode=mode;
+  bankVerified=false;ibanVerified=false;
+  ['card','bank','tirelire'].forEach(m=>{
+    document.getElementById('pt-'+m).classList.toggle('active',m===mode);
+    document.getElementById('pay-'+m+'-section').classList.toggle('hidden',m!==mode);
+  });
+}
+function checkTirelireCode(){
+  const val=document.getElementById('tirelire-code-input').value;
+  document.getElementById('tirelire-code-len').textContent=val.length+' / 50 chiffres';
+  const ok=val===TIRELIRE_CODE;
+  document.getElementById('tirelire-code-ok').classList.toggle('hidden',!ok);
+}
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();document.getElementById('card-num-display').textContent=el.value||'•••• •••• •••• ••••';}
+function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,4);el.value=v;document.getElementById('card-exp-display').textContent=v||'MM/AA';}
+function processPayment(){
+  if(payMode==='tirelire'){
+    const code=document.getElementById('tirelire-code-input').value;
+    if(code!==TIRELIRE_CODE){toast('Code Tirelire incorrect','err');return;}
+    const sub=S.cart.reduce((a,b)=>a+b.price*(b.qty||1),0);
+    const total=+(sub*(1+COMMISSION)).toFixed(2);
+    const avail=+(S.piggy.total-S.piggy.spent).toFixed(2);
+    if(total>avail){toast('Solde tirelire insuffisant ('+avail+' €)','err');return;}
+    S.piggy.spent=+(S.piggy.spent+total).toFixed(2);
+    finalizeOrder(total,'Tirelire Admin');
+    return;
+  }
+  if(payMode==='card'){
+    if(!bankVerified){toast('Veuillez d\'abord vérifier votre carte avec la banque','err');return;}
+  }
+  if(payMode==='bank'){
+    if(!ibanVerified){toast('Veuillez d\'abord vérifier votre virement SEPA','err');return;}
+  }
+  const sub=S.cart.reduce((a,b)=>a+b.price*(b.qty||1),0);
+  const total=+(sub*(1+COMMISSION)).toFixed(2);
+  finalizeOrder(total,payMode==='card'?'Carte bancaire':'Virement SEPA');
+}
+function finalizeOrder(total,method){
+  // Commission -> tirelire admin
+  const com=+(total*COMMISSION/(1+COMMISSION)).toFixed(2);
+  S.piggy.total=+(S.piggy.total+com).toFixed(2);
+  S.piggy.sales=+(S.piggy.sales+com).toFixed(2);
+
+  // Vendeurs : portion nette -> leur tirelire
+  S.cart.forEach(item=>{
+    const sellerNet=+(item.price*(item.qty||1)*0.9).toFixed(2);
+    if(!S.userTirelires[item.seller])S.userTirelires[item.seller]={balance:0,log:[]};
+    S.userTirelires[item.seller].balance=+(S.userTirelires[item.seller].balance+sellerNet).toFixed(2);
+    S.userTirelires[item.seller].log.unshift({type:'sale',title:'Vente : '+item.title,amount:sellerNet,time:now()});
+  });
+
+  const order={id:'CMD-'+Date.now(),items:[...S.cart],total,method,date:now(),status:'Confirmée',buyer:S.currentUser.username};
+  S.orders.unshift(order);
+  logEvent('buy','Achat confirmé ('+order.id+') via '+method,total);
+  S.cart=[];updateCartBadge();saveS();
+  toast('Commande confirmée ! Code envoyé à votre email.');
+  showPage('orders');
+}
+
+// ============================================================
+// ORDERS
+// ============================================================
+function renderUserTirelire(){
+  const el=document.getElementById('user-tirelire-wrap');if(!el||!S.currentUser)return;
+  const ut=S.userTirelires[S.currentUser.username]||{balance:0,log:[]};
+  el.innerHTML=`<div class="user-tirelire">
+    <div class="ut-label">Ma Tirelire vendeur</div>
+    <div class="ut-total">${ut.balance.toFixed(2)} €</div>
+    <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:5px">Revenus de vos ventes (90% du prix de vente)</div>
+    ${ut.log.slice(0,3).map(l=>`<div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:4px"><i class="ti ti-plus" style="color:var(--gold)"></i> +${l.amount.toFixed(2)} € — ${l.title}</div>`).join('')}
+  </div>`;
+}
+function renderOrders(){
+  const el=document.getElementById('orders-content');if(!el||!S.currentUser)return;
+  const my=S.orders.filter(o=>o.buyer===S.currentUser.username);
+  if(!my.length){el.innerHTML=`<div class="empty-state"><i class="ti ti-package-off"></i><h3>Aucune commande</h3><p>Vos achats apparaîtront ici</p></div>`;return;}
+  el.innerHTML=`<h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:.8rem">Historique</h3>`+my.map(o=>`<div class="cart-item" style="flex-direction:column;align-items:flex-start;gap:7px">
+    <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px">${o.id}</div>
+      <span style="background:var(--success-bg);color:var(--success-text);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px">${o.status}</span>
+    </div>
+    <div style="font-size:11px;color:var(--text2)">${o.date} · ${o.items.length} article(s) · ${o.method}</div>
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--gold-dark)">${o.total} €</div>
+  </div>`).join('');
+}
+
+// ============================================================
+// CRYPTO
+// ============================================================
+function renderCoins(coins){
+  const el=document.getElementById('coin-list');if(!el)return;
+  el.innerHTML=coins.map(c=>`<div class="coin-row ${S.selectedCoin&&S.selectedCoin.id===c.id?'selected':''}" onclick="selectCoin('${c.id}')">
+    <div class="coin-info"><div class="coin-icon" style="background:${c.color}22;color:${c.color}">${c.sym.charAt(0)}</div>
+      <div><div class="coin-name">${c.name}</div><div class="coin-sym">${c.sym}</div></div></div>
+    <div class="coin-price">${c.price<1?c.price.toFixed(3):c.price<100?c.price.toFixed(2):c.price.toLocaleString('fr-FR')} $</div>
+    <span class="chg ${c.change>=0?'pos':'neg'}">${c.change>=0?'+':''}${c.change}%</span>
+    <div class="coin-vol">${c.vol}</div>
+  </div>`).join('');
+}
+function filterCoins(q){renderCoins(COINS.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.sym.toLowerCase().includes(q.toLowerCase())));}
+function selectCoin(id){S.selectedCoin=COINS.find(c=>c.id===id);S.tradeMode='buy';renderCoins(COINS);renderTradePanel();}
+function renderTradePanel(){
+  const c=S.selectedCoin;if(!c)return;
+  const held=S.portfolio[c.id]||0;
+  const pv=Object.entries(S.portfolio).reduce((a,[id,amt])=>{const cn=COINS.find(x=>x.id===id);return a+(cn?cn.price*amt:0);},0);
+  document.getElementById('portfolio-total').textContent='$'+pv.toFixed(2);
+  document.getElementById('trade-panel').innerHTML=`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+      <div style="width:36px;height:36px;border-radius:50%;background:${c.color}22;color:${c.color};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">${c.sym.charAt(0)}</div>
+      <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">${c.name}</div><span style="font-size:10px;color:var(--text2)">${c.sym}</span></div>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin:5px 0">
+      <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800">${c.price.toLocaleString('fr-FR')} $</div>
+      <span class="chg ${c.change>=0?'pos':'neg'}">${c.change>=0?'+':''}${c.change}%</span>
+    </div>
+    <div style="height:65px;background:var(--surface);border-radius:8px;margin:9px 0;overflow:hidden">${genChart(c.change)}</div>
+    <div class="trade-tabs">
+      <button class="ttab buy ${S.tradeMode==='buy'?'active':''}" onclick="setTM('buy')"><i class="ti ti-trending-up"></i> Acheter</button>
+      <button class="ttab sell-t ${S.tradeMode==='sell'?'active':''}" onclick="setTM('sell')"><i class="ti ti-trending-down"></i> Vendre</button>
+      <button class="ttab trade-c ${S.tradeMode==='trade'?'active':''}" onclick="setTM('trade')"><i class="ti ti-arrows-exchange"></i> Négocier</button>
+    </div>
+    <div class="fg"><label class="fl">${S.tradeMode==='sell'?'Quantité à vendre':'Montant en $'}</label>
+      <input type="number" class="fi" id="trade-amount" placeholder="${S.tradeMode==='sell'?(held>0?'Max: '+held.toFixed(4):'Pas de solde'):'Ex: 100'}" oninput="updateTI()" style="font-size:13px"></div>
+    <div style="display:flex;gap:4px;margin:7px 0">
+      ${['25%','50%','75%','MAX'].map(p=>`<button class="rpill" onclick="setTP('${p}')">${p}</button>`).join('')}
+    </div>
+    <div id="ti-info" style="margin:7px 0">
+      <div class="ti-row"><span>Prix actuel</span><span>${c.price.toLocaleString('fr-FR')} $</span></div>
+      <div class="ti-row"><span>Frais (0.1%)</span><span>— $</span></div>
+      <div class="ti-row"><span>Total estimé</span><span>— $</span></div>
+    </div>
+    <button class="btn-exec ${S.tradeMode==='sell'?'sell-e':'buy-e'}" onclick="executeTrade()">
+      <i class="ti ti-${S.tradeMode==='sell'?'arrow-down':'arrow-up'}"></i>
+      ${S.tradeMode==='buy'?'Acheter':S.tradeMode==='sell'?'Vendre':'Négocier'} ${c.sym}
+    </button>
+    <div class="port-mini">
+      <h4>Mon portfolio</h4>
+      ${Object.keys(S.portfolio).length===0?`<p style="font-size:11px;color:var(--text2)">Aucun actif</p>`:
+        Object.entries(S.portfolio).map(([id,amt])=>{const cn=COINS.find(x=>x.id===id);return cn?`<div class="port-row"><span style="font-weight:600">${cn.sym}</span><span style="font-family:'Syne',sans-serif;font-weight:600">${amt.toFixed(4)}</span></div>`:''}).join('')}
+    </div>`;
+}
+function genChart(change){
+  const pts=Array.from({length:20},(_,i)=>50+Math.sin(i*.7)*(Math.random()*12)+i*(change>0?1.1:-1.1));
+  const mn=Math.min(...pts),mx=Math.max(...pts);
+  const path=pts.map((v,i)=>`${i===0?'M':'L'} ${i*3.4+10} ${62-((v-mn)/(mx-mn))*50}`).join(' ');
+  const col=change>=0?'#22C55E':'#EF4444';
+  return `<svg viewBox="0 0 80 65" style="width:100%;height:65px"><path d="${path}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+}
+function setTM(m){S.tradeMode=m;renderTradePanel();}
+function setTP(p){
+  const c=S.selectedCoin;if(!c)return;
+  const held=S.portfolio[c.id]||0;
+  const inp=document.getElementById('trade-amount');if(!inp)return;
+  if(p==='MAX')inp.value=S.tradeMode==='sell'?held.toFixed(4):'1000';
+  else{const pct=parseInt(p)/100;inp.value=S.tradeMode==='sell'?(held*pct).toFixed(4):(1000*pct).toFixed(0);}
+  updateTI();
+}
+function updateTI(){
+  const c=S.selectedCoin;if(!c)return;
+  const val=parseFloat(document.getElementById('trade-amount')?.value)||0;
+  const qty=S.tradeMode==='sell'?val:val/c.price;
+  const fees=val*.001;const total=S.tradeMode==='sell'?val*c.price:val;
+  const el=document.getElementById('ti-info');
+  if(el)el.innerHTML=`<div class="ti-row"><span>Prix</span><span>${c.price.toLocaleString('fr-FR')} $</span></div>
+    <div class="ti-row"><span>Quantité</span><span>${qty.toFixed(4)} ${c.sym}</span></div>
+    <div class="ti-row"><span>Frais (0.1%)</span><span>${fees.toFixed(4)} $</span></div>
+    <div class="ti-row"><span>Total</span><span><strong>${total.toFixed(2)} $</strong></span></div>`;
+}
+function executeTrade(){
+  if(!S.currentUser){showPage('auth');return;}
+  const c=S.selectedCoin;if(!c)return;
+  const val=parseFloat(document.getElementById('trade-amount')?.value)||0;
+  if(!val||val<=0){toast('Entrez un montant valide','err');return;}
+  if(S.tradeMode==='sell'){
+    const held=S.portfolio[c.id]||0;
+    if(val>held){toast('Solde insuffisant','err');return;}
+    S.portfolio[c.id]=+(held-val).toFixed(8);
+    if(S.portfolio[c.id]<=0)delete S.portfolio[c.id];
+    const gain=+(val*c.price).toFixed(2);
+    const fee=+(gain*.001).toFixed(4);
+    S.piggy.total=+(S.piggy.total+fee).toFixed(4);
+    S.piggy.crypto=+(S.piggy.crypto+fee).toFixed(4);
+    logEvent('crypto','Vendu '+val+' '+c.sym+' (+'+gain+' $)',gain);
+    toast('Vendu '+val+' '+c.sym+' → '+gain+' $');
+  } else {
+    const qty=+(val/c.price).toFixed(8);
+    S.portfolio[c.id]=+((S.portfolio[c.id]||0)+qty).toFixed(8);
+    const fee=+(val*.001).toFixed(4);
+    S.piggy.total=+(S.piggy.total+fee).toFixed(4);
+    S.piggy.crypto=+(S.piggy.crypto+fee).toFixed(4);
+    logEvent('crypto','Acheté '+qty.toFixed(4)+' '+c.sym+' ('+val+' $)',val);
+    toast('Acheté '+qty.toFixed(4)+' '+c.sym);
+  }
+  saveS();renderTradePanel();
+}
+
+// ============================================================
+// MESSAGES
+// ============================================================
+function convKey(a,b){return [a,b].sort().join('__');}
+function startConvFromItem(seller,itemTitle){
+  if(!S.currentUser){showPage('auth');return;}
+  if(seller===S.currentUser.username){toast('Vous ne pouvez pas vous écrire','err');return;}
+  const key=convKey(S.currentUser.username,seller);
+  if(!S.messages[key])S.messages[key]=[];
+  S.activeConv=seller;
+  saveS();showPage('msgs');
+}
+function renderConvList(){
+  const el=document.getElementById('conv-list');if(!el||!S.currentUser)return;
+  const me=S.currentUser.username;
+  const convs=Object.entries(S.messages).filter(([k])=>k.includes(me));
+  if(!convs.length){el.innerHTML='<div style="color:var(--text2);font-size:12px;padding:10px 0">Aucune conversation</div>';return;}
+  el.innerHTML=convs.map(([key,msgs])=>{
+    const other=key.split('__').find(u=>u!==me);
+    const last=msgs[msgs.length-1];
+    const unread=msgs.filter(m=>m.from!==me&&!m.read).length;
+    return `<div class="conv-item ${S.activeConv===other?'active':''}" onclick="openConv('${other}')">
+      <div class="conv-avatar">${other.charAt(0).toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div class="conv-name">${other}</div>
+        <div class="conv-last">${last?last.text:'Nouvelle conversation'}</div>
+      </div>
+      ${unread>0?`<div class="conv-unread">${unread}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function openConv(other){
+  S.activeConv=other;
+  const me=S.currentUser.username;
+  const key=convKey(me,other);
+  if(!S.messages[key])S.messages[key]=[];
+  // Mark as read
+  S.messages[key].forEach(m=>{if(m.from!==me)m.read=true;});
+  saveS();renderConvList();renderActiveConv();updateMsgBadge();
+}
+function renderActiveConv(){
+  const header=document.getElementById('msg-contact-name');
+  const msgs=document.getElementById('msg-messages');
+  if(!S.activeConv||!S.currentUser){
+    if(header)header.textContent='Sélectionnez une conversation';
+    if(msgs)msgs.innerHTML='';return;
+  }
+  if(header)header.textContent=S.activeConv;
+  const me=S.currentUser.username;
+  const key=convKey(me,S.activeConv);
+  const list=S.messages[key]||[];
+  if(msgs){
+    msgs.innerHTML=list.length===0?'<div style="text-align:center;color:var(--text2);font-size:12px;padding:2rem">Démarrez la conversation !</div>':
+      list.map(m=>`<div>
+        <div class="msg-bubble ${m.from===me?'me':'them'}">${m.text}<div class="msg-time">${m.time}</div></div>
+      </div>`).join('');
+    msgs.scrollTop=msgs.scrollHeight;
+  }
+}
+function sendMsg(){
+  if(!S.currentUser||!S.activeConv)return;
+  const inp=document.getElementById('msg-input');
+  const text=inp.value.trim();if(!text)return;
+  const me=S.currentUser.username;
+  const key=convKey(me,S.activeConv);
+  if(!S.messages[key])S.messages[key]=[];
+  S.messages[key].push({from:me,text,time:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),read:false});
+  inp.value='';saveS();renderActiveConv();renderConvList();
+  logEvent('msg','Message envoyé à '+S.activeConv,0);
+}
+function updateMsgBadge(){
+  const badge=document.getElementById('msg-badge');if(!badge||!S.currentUser)return;
+  const me=S.currentUser.username;
+  const unread=Object.entries(S.messages).filter(([k])=>k.includes(me)).reduce((a,[_,msgs])=>a+msgs.filter(m=>m.from!==me&&!m.read).length,0);
+  badge.textContent=unread;badge.classList.toggle('hidden',unread===0);
+}
+
+// ============================================================
+// DONS
+// ============================================================
+let donPreset=0;
+function selectDon(amt,el){
+  donPreset=amt;
+  document.querySelectorAll('.don-preset').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('don-amount').value='';
+}
+function switchDonTab(mode){
+  ['card','bank'].forEach(m=>{
+    document.getElementById('dpt-'+m).classList.toggle('active',m===mode);
+    document.getElementById('don-'+m+'-section').classList.toggle('hidden',m!==mode);
+  });
+}
+function renderDonPiggy(){
+  const el=document.getElementById('don-piggy-display');
+  if(el)el.textContent=S.piggy.total.toFixed(2)+' €';
+}
+function processDon(){
+  const email=document.getElementById('don-email').value.trim();
+  if(!email||!email.includes('@')){toast('Email requis','err');return;}
+  const amt=donPreset||parseFloat(document.getElementById('don-amount').value)||0;
+  if(amt<=0){toast('Entrez un montant valide','err');return;}
+  const name=document.getElementById('don-name').value.trim()||'Anonyme';
+  S.piggy.total=+(S.piggy.total+amt).toFixed(2);
+  S.piggy.dons=+(S.piggy.dons+amt).toFixed(2);
+  logEvent('don','Don de '+name+' : '+amt+' €',amt,name);
+  saveS();renderDonPiggy();
+  toast('Merci pour votre don de '+amt+' € !');
+  document.getElementById('don-amount').value='';document.getElementById('don-name').value='';document.getElementById('don-msg').value='';
+  donPreset=0;document.querySelectorAll('.don-preset').forEach(p=>p.classList.remove('selected'));
+}
+
+// ============================================================
+// ADMIN GATE
+// ============================================================
+function checkAdminCode(){
+  const val=document.getElementById('admin-code-input').value;
+  document.getElementById('admin-code-len').textContent=val.length+' / 40';
+  const btn=document.getElementById('admin-enter-btn');
+  const ok=val===ADMIN_CODE;
+  btn.disabled=!ok;btn.style.opacity=ok?'1':'.5';
+}
+function enterAdmin(){
+  const val=document.getElementById('admin-code-input').value;
+  if(val!==ADMIN_CODE){toast('Code incorrect','err');return;}
+  if(!S.currentUser){toast('Connectez-vous d\'abord','err');S.pendingPage='admin-gate';showPage('auth');return;}
+  if(!ADMIN_USERS.includes(S.currentUser.username)){toast('Accès refusé','err');return;}
+  document.getElementById('admin-logged-as').textContent='Connecté : '+S.currentUser.username;
+  document.getElementById('admin-code-input').value='';
+  document.getElementById('admin-enter-btn').disabled=true;
+  document.getElementById('admin-enter-btn').style.opacity='.5';
+  showPage('admin');
+}
+
+// ============================================================
+// ADMIN PANEL
+// ============================================================
+let adminTab='products';
+function switchAdminTab(tab){
+  adminTab=tab;
+  ['products','users','log'].forEach(t=>{
+    document.getElementById('atab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('admin-tab-'+t).classList.toggle('hidden',t!==tab);
+  });
+}
+let tirelireCodeShown=false;
+function toggleShowTirelireCode(){
+  tirelireCodeShown=!tirelireCodeShown;
+  const el=document.getElementById('tirelire-code-display');
+  const btn=document.getElementById('tirelire-code-toggle');
+  if(tirelireCodeShown){
+    el.textContent=TIRELIRE_CODE;
+    btn.innerHTML='<i class="ti ti-eye-off"></i> Masquer le code';
+  } else {
+    el.textContent='•'.repeat(50);
+    btn.innerHTML='<i class="ti ti-eye"></i> Afficher le code';
+  }
+}
+function renderAdmin(){
+  const net=+(S.piggy.total-S.piggy.spent).toFixed(2);
+  document.getElementById('piggy-amount').textContent=net+' €';
+  document.getElementById('piggy-sales').textContent=S.piggy.sales.toFixed(2)+' €';
+  document.getElementById('piggy-crypto').textContent=S.piggy.crypto.toFixed(4)+' €';
+  document.getElementById('piggy-dons').textContent=(S.piggy.dons||0).toFixed(2)+' €';
+  document.getElementById('piggy-spent').textContent=S.piggy.spent.toFixed(2)+' €';
+  document.getElementById('admin-users').textContent=Object.keys(S.accounts).length;
+  document.getElementById('admin-items').textContent=S.items.length;
+  document.getElementById('admin-orders').textContent=S.orders.length;
+  document.getElementById('admin-trades').textContent=S.log.filter(l=>l.type==='crypto').length;
+  document.getElementById('log-count').textContent=S.log.length+' événements';
+  document.getElementById('products-count').textContent=S.items.length+' articles';
+  renderAdminProducts();renderAdminUsers();renderAdminLog();
+}
+function renderAdminProducts(){
+  const el=document.getElementById('admin-products-list');if(!el)return;
+  if(!S.items.length){el.innerHTML=`<div class="empty-state" style="padding:1.5rem"><i class="ti ti-package-off"></i><h3>Aucun article</h3></div>`;return;}
+  el.innerHTML=S.items.map(item=>`<div class="product-mgmt-row">
+    <div class="pmr-img">${item.img?`<img src="${item.img}" alt="${item.title}">`:'<span style="font-size:20px">'+item.emoji+'</span>'}</div>
+    <div class="pmr-info">
+      <div class="pmr-name">${item.title}</div>
+      <div class="pmr-price">${item.price.toFixed(2)} €${item.sale?` <span style="text-decoration:line-through;color:var(--text3);font-size:11px">(orig. ${item.originalPrice.toFixed(2)} €)</span>`:''}</div>
+      <div style="font-size:10px;color:var(--text2)">${item.seller} · ${item.region||'France'}</div>
+    </div>
+    <div class="pmr-actions">
+      ${item.sale?
+        `<span style="background:var(--danger-bg);color:var(--danger-text);font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px">SOLDE -${item.salePercent}%</span>
+         <button class="remove-sale-btn" onclick="removeSale(${item.id})"><i class="ti ti-tag-off"></i> Retirer solde</button>`:
+        `<input type="number" id="sale-pct-${item.id}" class="sale-pct-input" placeholder="%" min="1" max="90" value="20">
+         <button class="apply-sale-btn" onclick="applySale(${item.id})"><i class="ti ti-tag"></i> Mettre en solde</button>`}
+      <button onclick="adminDeleteItem(${item.id})" style="background:var(--danger-bg);color:var(--danger-text);border:none;border-radius:6px;padding:5px 8px;font-size:11px;cursor:pointer"><i class="ti ti-trash-x"></i></button>
+    </div>
+  </div>`).join('');
+}
+function applySale(id){
+  const item=S.items.find(i=>i.id===id);if(!item)return;
+  const pctEl=document.getElementById('sale-pct-'+id);
+  const pct=parseInt(pctEl?.value)||20;
+  if(pct<=0||pct>=100){toast('Pourcentage invalide (1-99%)','err');return;}
+  item.salePercent=pct;
+  item.sale=true;
+  item.price=+(item.originalPrice*(1-pct/100)).toFixed(2);
+  logEvent('sale','Solde appliqué : '+item.title+' -'+pct+'%',0);
+  saveS();renderAdminProducts();updateGrid();
+  toast('Solde de -'+pct+'% appliqué sur "'+item.title+'"');
+}
+function removeSale(id){
+  const item=S.items.find(i=>i.id===id);if(!item)return;
+  item.sale=false;item.salePercent=0;item.price=item.originalPrice;
+  logEvent('sale','Solde retiré : '+item.title,0);
+  saveS();renderAdminProducts();updateGrid();
+  toast('Solde retiré sur "'+item.title+'"');
+}
+function adminDeleteItem(id){
+  if(!confirm('Supprimer cet article ?'))return;
+  S.items=S.items.filter(i=>i.id!==id);
+  saveS();renderAdminProducts();updateGrid();toast('Article supprimé');
+}
+function renderAdminUsers(){
+  const el=document.getElementById('admin-users-list');if(!el)return;
+  const accs=Object.values(S.accounts);
+  if(!accs.length){el.innerHTML=`<div class="empty-state" style="padding:1.5rem"><i class="ti ti-users-off"></i><h3>Aucun utilisateur</h3></div>`;return;}
+  el.innerHTML=accs.map(a=>{
+    const ut=S.userTirelires[a.username]||{balance:0};
+    return `<div class="log-row">
+      <div class="conv-avatar" style="width:38px;height:38px">${a.username.charAt(0).toUpperCase()}</div>
+      <div class="log-info">
+        <div class="log-title">${a.username} ${ADMIN_USERS.includes(a.username)?'<span style="background:var(--admin-bg);color:var(--admin-text);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px">ADMIN</span>':''}</div>
+        <div class="log-time">${a.email} · ${a.region||'Région non définie'} · Inscrit le ${a.joined}</div>
+      </div>
+      <div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--gold-dark)">${ut.balance.toFixed(2)} €</div><div style="font-size:10px;color:var(--text2)">tirelire</div></div>
+    </div>`;
+  }).join('');
+}
+function renderAdminLog(){
+  const el=document.getElementById('admin-log');if(!el)return;
+  if(!S.log.length){el.innerHTML=`<div class="empty-state" style="padding:1.5rem"><i class="ti ti-list"></i><h3>Aucune activité</h3></div>`;return;}
+  const iconMap={sale:'ti-tag',buy:'ti-shopping-cart',crypto:'ti-currency-bitcoin',reg:'ti-user-plus',add:'ti-circle-plus',don:'ti-heart',msg:'ti-message-circle',sale_com:'ti-tag'};
+  el.innerHTML=S.log.map(e=>`<div class="log-row">
+    <div class="log-icon ${e.type}"><i class="ti ${iconMap[e.type]||'ti-activity'}"></i></div>
+    <div class="log-info"><div class="log-title">${e.title}</div><div class="log-time">${e.time} · ${e.user}</div></div>
+    <div class="log-amount ${e.amount>0?'pos':'neutral'}">${e.amount>0?'+'+e.amount.toFixed(2)+' €':''}</div>
+  </div>`).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadS();updateCartBadge();updateAuthNav();updateGrid();
+if(document.getElementById('region-select'))document.getElementById('region-select').value=S.selectedRegion||'';
+</script>
+</body>
+</html>
